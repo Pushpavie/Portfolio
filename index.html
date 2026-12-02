@@ -30,7 +30,7 @@
             
             /* Theme variables */
             --bg-color: var(--bg-soft);
-            --card-bg: ##fffcf9;
+            --card-bg: #fffcf9;
             --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
             --card-border: rgba(0, 0, 0, 0.05);
             --section-alt: rgba(250, 238, 231, 0.3);
@@ -1105,9 +1105,12 @@
             transition: box-shadow 0.3s ease;
         }
         
-        .timeline-item:nth-child(1)::before,
-        .timeline-item:nth-child(2)::before {
+        .timeline-item::before {
             background-color: var(--peach);
+        }
+
+        .timeline-item:nth-child(even)::before {
+            background-color: var(--lavender);
         }
         
         .timeline-item:hover::before {
@@ -1119,8 +1122,7 @@
             font-size: 1.3rem; 
         }
         
-        .timeline-item:nth-child(1) .timeline-title,
-        .timeline-item:nth-child(2) .timeline-title {
+        .timeline-item .timeline-title {
             background: linear-gradient(45deg, var(--peach-dark), var(--peach));
             -webkit-background-clip: text;
             background-clip: text;
@@ -1137,7 +1139,7 @@
         /* ===== SKILLS SECTION ===== */
         .skills-container {
             display: grid;
-            grid-template-columns: repeat(2, 1fr); 
+            grid-template-columns: repeat(3, 1fr); 
             gap: 2rem; 
             margin-top: 1.5rem; 
         }
@@ -1252,7 +1254,10 @@
         /* ===== CONTACT SECTION ===== */
         .contact-cards {
             display: grid;
-            grid-template-columns: repeat(3, 1fr); 
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+            grid-template-columns: repeat(2, 1fr);
             gap: 2rem; 
             margin-top: 2rem; 
         }
@@ -1450,31 +1455,252 @@
             box-shadow: 0 6px 12px rgba(229, 187, 238, 0.2);
         }
         
-        .resume-button {
-            background-color: var(--light-blue);
-            box-shadow: 0 4px 8px rgba(187, 203, 238, 0.15);
-        }
-        
-        .resume-button:hover {
-            box-shadow: 0 6px 12px rgba(187, 203, 238, 0.2);
-        }
-        
-        .dark-mode .linkedin-button,
-        .dark-mode .resume-button {
+        .dark-mode .linkedin-button {
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
         }
-        
-        .dark-mode .linkedin-button:hover,
-        .dark-mode .resume-button:hover {
+
+        .dark-mode .linkedin-button:hover {
             box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
         }
 
-        #cv-confirmation-message {
-            margin-top: 15px;
+        .role-chips { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.6rem; }
+        .role-chip { font-size:0.68rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; padding:0.2rem 0.55rem; border-radius:50px; }
+        .role-chip.design { background-color: rgba(187,203,238,0.2); color: var(--blue-dark); }
+        .role-chip.owner { background-color: rgba(227,219,238,0.25); color: var(--lavender-dark); }
+        .role-chip.eng { background-color: rgba(222,224,209,0.3); color: var(--sage-dark); }
+        .dark-mode .role-chip.design { color: var(--light-blue); }
+        .dark-mode .role-chip.owner { color: var(--lavender); }
+        .dark-mode .role-chip.eng { color: var(--sage); }
+        .po-hat h4.design-h { margin-top: 1.1rem; color: var(--blue-dark); }
+        .dark-mode .po-hat h4.design-h { color: var(--light-blue); }
+        .skill-category:nth-child(3)::before { background-color: var(--light-blue); }
+        .skill-category:nth-child(3) .skill-title {
+            background: linear-gradient(90deg, var(--blue-dark), var(--sage-dark));
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .dark-mode .skill-category:nth-child(3) .skill-title {
+            background: linear-gradient(90deg, var(--light-blue), var(--sage));
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .skill-category:nth-child(3) .skill-list li::before { background-color: var(--light-blue); box-shadow: 0 0 0 3px rgba(187,203,238,0.2); }
+
+        .article-link {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.2rem 1rem;
+            align-items: center;
+            margin-top: 1rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 1px solid rgba(251, 213, 189, 0.35);
+            background-color: rgba(251, 213, 189, 0.08);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            max-width: 560px;
+        }
+        .article-link:hover { transform: translateX(5px); background-color: rgba(251, 213, 189, 0.15); }
+        .article-kicker { grid-column: 1; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--peach-dark); }
+        .dark-mode .article-kicker { color: var(--peach); }
+        .article-title { grid-column: 1; font-weight: 600; color: var(--text-primary); font-size: 0.95rem; }
+        .article-arrow { grid-column: 2; grid-row: 1 / span 2; font-size: 1.3rem; color: var(--peach-dark); }
+        .dark-mode .article-arrow { color: var(--peach); }
+
+        /* ===== HERO EXTRAS ===== */
+        .nickname {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: var(--lavender-dark);
+            margin-bottom: 1.25rem;
+        }
+
+        .dark-mode .nickname {
+            color: var(--lavender);
+        }
+
+        .hero p.hero-lead {
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== FEATURED PROJECT (ACTA) ===== */
+        .featured-project {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .featured-project:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .featured-project .card-color-bar {
+            background: linear-gradient(90deg, var(--peach), var(--lavender), var(--light-blue));
+        }
+
+        .featured-inner {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 1.75rem;
+            padding: 1.75rem;
+        }
+
+        .featured-label {
+            display: inline-flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+        }
+
+        .chip {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            border-radius: 50px;
+            background-color: rgba(227, 219, 238, 0.25);
+            color: var(--lavender-dark);
+        }
+
+        .dark-mode .chip {
+            color: var(--lavender);
+        }
+
+        .chip.live {
+            background-color: rgba(222, 224, 209, 0.3);
+            color: var(--sage-dark);
+        }
+
+        .dark-mode .chip.live {
+            color: var(--sage);
+        }
+
+        .featured-title {
+            font-size: 1.6rem;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(90deg, var(--peach-dark), var(--lavender-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dark-mode .featured-title {
+            background: linear-gradient(90deg, var(--peach), var(--lavender));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .featured-subtitle {
             font-size: 0.9rem;
-            color: var(--light-blue);
-            transition: opacity 0.3s ease;
-            display: none;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .featured-project .tech-tag {
+            background-color: rgba(251, 213, 189, 0.15);
+            color: var(--peach-dark);
+        }
+
+        .po-hat {
+            border-radius: 10px;
+            padding: 1.25rem 1.4rem;
+            background-color: rgba(227, 219, 238, 0.18);
+            border-left: 4px solid var(--lavender-dark);
+        }
+
+        .dark-mode .po-hat {
+            background-color: rgba(227, 219, 238, 0.06);
+            border-left-color: var(--lavender);
+        }
+
+        .po-hat h4 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            color: var(--lavender-dark);
+        }
+
+        .dark-mode .po-hat h4 {
+            color: var(--lavender);
+        }
+
+        .po-hat ul {
+            list-style: none;
+        }
+
+        .po-hat li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .po-hat li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--lavender-dark);
+        }
+
+        .dark-mode .po-hat li::before {
+            color: var(--lavender);
+        }
+
+        .po-hat li strong {
+            color: var(--text-primary);
+        }
+
+        .po-mini {
+            margin-top: 0.9rem;
+            font-size: 0.85rem;
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--lavender-dark);
+            background-color: rgba(227, 219, 238, 0.15);
+            color: var(--text-secondary);
+        }
+
+        .dark-mode .po-mini {
+            border-left-color: var(--lavender);
+            background-color: rgba(227, 219, 238, 0.06);
+        }
+
+        .project-meta {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+            font-style: italic;
+        }
+
+        .timeline-role {
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-item ul {
+            margin: 0.25rem 0 0 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .timeline-item ul li {
+            margin-bottom: 0.35rem;
+        }
+
+        @media (max-width: 768px) {
+            .featured-inner {
+                grid-template-columns: 1fr;
+                padding: 1.25rem;
+            }
         }
 
         /* ===== FOOTER ===== */
@@ -1780,6 +2006,7 @@
             <ul>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Work Experience</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -1819,44 +2046,87 @@
                     <span class="name-line">PUSHPAVIE</span>
                     <span class="name-line">KRISHNATHASAN</span>
                 </div>
-                <p>Computer Science undergraduate driven to create practical, elegant solutions to real-world challenges. I blend analytical thinking with creative problem-solving to make a meaningful impact. My diverse project experience has strengthened my technical foundation and ability to adapt quickly. I approach each opportunity with humility, eager to contribute what I've learned while embracing new knowledge and growth in collaborative environments.</p>
+                <div class="nickname">// but everyone calls me Push</div>
+                <p class="hero-lead">Hi, I'm Push. I turn messy ideas into clear plans, and clear plans into products people enjoy using.</p>
+                <p>I'm a final-year Computer Science student at the University of Westminster, with a year as a Project Management Intern at Sysco LABS behind me. That year taught me that real projects rarely follow the Agile blueprint (I even wrote about it). Now I'm putting that lesson to work on ACTA, an EU AI Act triage tool for startups that I'm designing, building and owning from the first idea to the final demo. I care about building things people genuinely need, and I'm still learning something new every week. I'd love to bring that curiosity to your team.</p>
                 <div class="cta-buttons">
                     <a href="#projects" class="btn btn-primary">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                        View My Work
+                        See What I've Built
                     </a>
                     <a href="#contact" class="btn btn-secondary">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        Get In Touch
+                        Say Hello
                     </a>
                 </div>
             </div>
         </div>
     </div>
-    
+
     <main class="container">
         <div class="section-wrapper">
             <section id="projects" class="active">
                 <h2 class="section-title">My Projects</h2>
+
+                <!-- Featured: ACTA -->
+                <div class="featured-project">
+                    <div class="card-color-bar"></div>
+                    <div class="featured-inner">
+                        <div>
+                            <div class="featured-label">
+                                <span class="chip">Final-Year Project</span>
+                                <span class="chip live">In Progress</span>
+                            </div>
+                            <h3 class="featured-title">ACTA</h3>
+                            <p class="featured-subtitle">AI Act Triage Assistant</p>
+                            <p>The EU AI Act is long, dense and a little scary if you're a startup. ACTA is a web app that triages an AI system against the Act's risk categories, so small teams can work out where they stand and start building a governance strategy without drowning in legal text.</p>
+                            <div class="technologies">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Flask</span>
+                                <span class="tech-tag">SQLite</span>
+                                <span class="tech-tag">EU AI Act</span>
+                                <span class="tech-tag">AI Governance</span>
+                            </div>
+                        </div>
+                        <div class="po-hat">
+                            <h4>🎩 My product owner hat</h4>
+                            <ul>
+                                <li><strong>Who it's for:</strong> set the product vision around startups that need a governance starting point, not a law degree.</li>
+                                <li><strong>What makes the cut:</strong> scoped the first release around risk classification, the question every team asks first.</li>
+                                <li><strong>Trust by design:</strong> no report goes out until a named reviewer signs it off. A human stays in the loop, always.</li>
+                                <li><strong>Roadmap:</strong> requirements spec in December, working demo in January, user evaluation in spring 2027.</li>
+                            </ul>
+                            <h4 class="design-h">✏️ My product designer hat</h4>
+                            <ul>
+                                <li><strong>Plain language first:</strong> turning dense legal categories into an experience a busy founder can follow.</li>
+                                <li><strong>Tested, not assumed:</strong> real users will try it in the spring evaluation, and their feedback shapes the next version.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="projects-grid">
                     <div class="project-card">
                         <div class="card-color-bar"></div>
                         <div class="project-content">
-                            <h3 class="project-title">Bookstore RESTful API</h3>
-                            <p>E-commerce backend system built with JAX-RS implementing complete management of authors, books, customers, carts and orders through RESTful architecture.</p>
+                            <div class="role-chips"><span class="role-chip design">Product Design</span><span class="role-chip design">UX Research</span></div>
+                            <h3 class="project-title">Canva Usability Study</h3>
+                            <p class="project-meta">Group of 4 · Usability Testing &amp; Evaluation, 2026</p>
+                            <p>Is Canva just as easy on a phone as on a laptop? We tested real users making birthday and business cards on both. I owned the effectiveness question (can people actually finish the task?) and wrote the moderator script that kept every session fair and consistent. Lesson learned: what feels obvious to a designer isn't always obvious to a user.</p>
                             <div class="technologies">
-                                <span class="tech-tag">Java</span>
-                                <span class="tech-tag">JAX-RS</span>
-                                <span class="tech-tag">JSON</span>
-                                <span class="tech-tag">Postman</span>
+                                <span class="tech-tag">Usability Testing</span>
+                                <span class="tech-tag">Research Design</span>
+                                <span class="tech-tag">Moderation</span>
                             </div>
                         </div>
                     </div>
                     <div class="project-card">
                         <div class="card-color-bar"></div>
                         <div class="project-content">
+                            <div class="role-chips"><span class="role-chip design">Product Design</span><span class="role-chip owner">Agile Delivery</span></div>
                             <h3 class="project-title">VocaRise</h3>
-                            <p>Interactive choir training app using gamification to improve vocal skills. Tracks progress as users complete challenges of increasing difficulty.</p>
+                            <p class="project-meta">Team of 6 · Agile sprints</p>
+                            <p>Practice is boring, games aren't. VocaRise turns choir training into levels and challenges that grow with your voice, designed in Figma and built in short Agile sprints with a team of six.</p>
                             <div class="technologies">
                                 <span class="tech-tag">Figma</span>
                                 <span class="tech-tag">React Native</span>
@@ -1868,8 +2138,10 @@
                     <div class="project-card">
                         <div class="card-color-bar"></div>
                         <div class="project-content">
+                            <div class="role-chips"><span class="role-chip design">Product Design</span><span class="role-chip owner">User Needs</span></div>
                             <h3 class="project-title">Agri-Track</h3>
-                            <p>Platform connecting farmers directly with consumers while providing market intelligence tools. Eliminates middlemen for fairer prices.</p>
+                            <p class="project-meta">Team of 4 · Human-Computer Interaction</p>
+                            <p>A platform that lets farmers sell straight to consumers, with market insights to help them price fairly. We started with the farmer's real problems, not the features, and used design thinking to get from empathy to prototype.</p>
                             <div class="technologies">
                                 <span class="tech-tag">Figma</span>
                                 <span class="tech-tag">Design Thinking</span>
@@ -1880,19 +2152,23 @@
                     <div class="project-card">
                         <div class="card-color-bar"></div>
                         <div class="project-content">
-                            <h3 class="project-title">Student Management</h3>
-                            <p>Java-based solution for educational institutions with optimized file storage for quick data access. Streamlines registration and tracking.</p>
+                            <div class="role-chips"><span class="role-chip eng">Engineering</span></div>
+                            <h3 class="project-title">Bookstore RESTful API</h3>
+                            <p>The engine behind an online bookstore: authors, books, customers, carts and orders, all managed through a clean RESTful backend and tested end to end in Postman.</p>
                             <div class="technologies">
                                 <span class="tech-tag">Java</span>
-                                <span class="tech-tag">File I/O</span>
+                                <span class="tech-tag">JAX-RS</span>
+                                <span class="tech-tag">JSON</span>
+                                <span class="tech-tag">Postman</span>
                             </div>
                         </div>
                     </div>
                     <div class="project-card">
                         <div class="card-color-bar"></div>
                         <div class="project-content">
+                            <div class="role-chips"><span class="role-chip eng">Engineering</span><span class="role-chip owner">FinTech</span></div>
                             <h3 class="project-title">Finance Tracker</h3>
-                            <p>Financial management application allowing users to record, categorize, and analyze transactions. Provides visual reports for better budgeting.</p>
+                            <p>Where did my money go? This app answers that. Record, categorise and analyse transactions, then see it all in visual reports that make budgeting less painful.</p>
                             <div class="technologies">
                                 <span class="tech-tag">Python</span>
                                 <span class="tech-tag">Tkinter</span>
@@ -1902,25 +2178,49 @@
                     <div class="project-card">
                         <div class="card-color-bar"></div>
                         <div class="project-content">
-                            <h3 class="project-title">Green Pledge</h3>
-                            <p>Website raising awareness about climate change through engaging, responsive content. Inspires actionable steps toward sustainability.</p>
+                            <div class="role-chips"><span class="role-chip eng">Engineering</span></div>
+                            <h3 class="project-title">Student Management</h3>
+                            <p>A Java system that helps schools handle registration and student records, with file storage tuned so the data you need shows up fast.</p>
                             <div class="technologies">
-                                <span class="tech-tag">HTML</span>
-                                <span class="tech-tag">CSS</span>
-                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Java</span>
+                                <span class="tech-tag">File I/O</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="view-all">
-                    <a href="https://www.behance.net/pushpavkrishna" class="btn btn-primary">
-                        View All Projects
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                    </a>
+            </section>
+
+            <section id="experience" class="active">
+                <h2 class="section-title">Work Experience</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3 class="timeline-title">Sysco LABS Sri Lanka</h3>
+                        <span class="date">Aug 2025 - Aug 2026</span>
+                        <p class="timeline-role">Project Management Intern</p>
+                        <p>A full year working alongside delivery teams, seeing how real projects run day to day, and learning why they rarely follow the textbook.</p>
+                        <p>Certified through the Sysco LABS Global Leadership Outreach Programme.</p>
+                        <ul>
+                            <li>Kept 4 live initiatives moving for 3 project managers, re-planning as priorities shifted and landing all four on time and in scope.</li>
+                            <li>Built 15+ EazyBI dashboards that turned performance data into insight project and product managers relied on for weekly decisions.</li>
+                            <li>Led work with a backend team and a brand-new performance testing team, shaping its testing process and keeping 20+ Scrum sprints on schedule.</li>
+                            <li>Streamlined Jira boards and workflows across engineering, making backlogs and releases easier to track and cutting delays.</li>
+                            <li>Ran RAID logs and stakeholder updates, flagging risks early enough for teams to act before release.</li>
+                            <li>Helped deliver a two-year strategic initiative, replacing fortnightly 2-hour status meetings with an async Slack workflow that gave every attendee that time back.</li>
+                        </ul>
+                        <a class="article-link" href="https://medium.com/@pushpavie.k/the-agile-blueprint-lie-what-a-year-as-a-pm-intern-actually-taught-me-13c8c140714c" target="_blank" rel="noopener">
+                            <span class="article-kicker">Read on Medium</span>
+                            <span class="article-title">The Agile Blueprint Lie: What a Year as a PM Intern Actually Taught Me</span>
+                            <span class="article-arrow">↗</span>
+                        </a>
+                    </div>
+                    <div class="timeline-item">
+                        <h3 class="timeline-title">University of Westminster</h3>
+                        <span class="date">2026 - Present</span>
+                        <p class="timeline-role">Student Ambassador</p>
+                        <ul>
+                            <li>New city, same habit of putting my hand up. I help represent the University and welcome future students to Westminster, and I'm grateful to have been trusted with it.</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
@@ -1928,10 +2228,11 @@
                 <h2 class="section-title">Education</h2>
                 <div class="timeline">
                     <div class="timeline-item">
-                        <h3 class="timeline-title">Informatics Institute of Technology</h3>
+                        <h3 class="timeline-title">University of Westminster</h3>
                         <span class="date">2023 - Present</span>
-                        <p>BSc (Hons) Computer Science - 1st Year Completed</p>
-                        <p>Foundation Certificate in Higher Education – IT with a Distinction Pass</p>
+                        <p>BSc (Hons) Computer Science, Final Year</p>
+                        <p>Started at the Informatics Institute of Technology (IIT), Sri Lanka, and now finishing in London</p>
+                        <p>Foundation Certificate in Higher Education (IT), Distinction</p>
                     </div>
                     <div class="timeline-item">
                         <h3 class="timeline-title">C.M.S Ladies' College</h3>
@@ -1946,31 +2247,44 @@
                 <h2 class="section-title">Skills</h2>
                 <div class="skills-container">
                     <div class="skill-category">
-                        <h3 class="skill-title">Technical Skills</h3>
+                        <h3 class="skill-title">Product Ownership &amp; Design</h3>
                         <ul class="skill-list">
-                            <li>Software Development (Java, Python)</li>
-                            <li>Web Design and Development (HTML, CSS, JavaScript)</li>
-                            <li>Database Management (SQL)</li>
-                            <li>UI/UX Design (Figma, Axure)</li>
-                            <li>Version Control (Git)</li>
+                            <li>Setting product vision and defining who it's for</li>
+                            <li>Scoping releases and prioritising what matters first</li>
+                            <li>Roadmapping from requirements to user evaluation</li>
+                            <li>Design thinking, from user problem to Figma prototype</li>
+                            <li>Usability testing and moderated research sessions</li>
+                            <li>Agile ways of working and sprint-based delivery</li>
+                            <li>Turning data and user feedback into product decisions</li>
                         </ul>
                     </div>
                     <div class="skill-category">
-                        <h3 class="skill-title">Non-Technical Skills</h3>
+                        <h3 class="skill-title">Technical</h3>
                         <ul class="skill-list">
-                            <li>Strong communication and presentation skills</li>
-                            <li>Team collaboration and leadership</li>
-                            <li>Problem-solving and creative thinking</li>
-                            <li>Time management and organization</li>
-                            <li>Adaptability, continuous learning, and attention to detail</li>
-
+                            <li>Programming: Python, Java, JavaScript</li>
+                            <li>Web and Mobile: HTML, CSS, Flask, RESTful APIs (JAX-RS), React Native</li>
+                            <li>Databases: SQL, SQLite, MongoDB</li>
+                            <li>Design and Prototyping: Figma, Axure</li>
+                            <li>Delivery and Analytics: Jira, EazyBI, Slack workflows</li>
+                            <li>Version Control: Git, GitHub</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3 class="skill-title">Core Skills</h3>
+                        <ul class="skill-list">
+                            <li>Stakeholder communication</li>
+                            <li>Cross-team collaboration</li>
+                            <li>Prioritising when plans change</li>
+                            <li>Problem solving and critical thinking</li>
+                            <li>Presenting and storytelling</li>
+                            <li>Adaptability and attention to detail</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
             <section id="contact" class="active">
-                <h2 class="section-title">Contact Me</h2>
+                <h2 class="section-title">Let's Talk</h2>
                 <div class="contact-cards">
                     <div class="contact-card">
                         <svg class="contact-icon" viewBox="0 0 24 24">
@@ -1978,7 +2292,7 @@
                             <polyline points="22,6 12,13 2,6"></polyline>
                         </svg>
                         <h3 class="contact-title">Email</h3>
-                        <p>Connect with me via email</p>
+                        <p>Ideas, opportunities or just hello</p>
                         <a href="mailto:pushpavie.k@gmail.com" class="email-link">pushpavie.k@gmail.com</a>
                     </div>
                     <div class="contact-card">
@@ -1998,25 +2312,6 @@
                             View Profile
                         </a>
                     </div>
-                    <div class="contact-card">
-                        <svg class="contact-icon" viewBox="0 0 24 24">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                        </svg>
-                        <h3 class="contact-title">Resume</h3>
-                        <p>Download my CV directly</p>
-                        <a href="https://drive.google.com/file/d/13Nf2UILUaaTFPnvYkunPP6R1yOPTYppx/view?usp=sharing" target="_blank" class="action-button resume-button" onclick="trackCVDownload()">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                            Download CV
-                        </a>
-                        <p id="cv-confirmation-message"></p>
-                    </div>
                 </div>
             </section>
         </div>
@@ -2025,7 +2320,7 @@
     <footer>
         <div class="footer-wave"></div>
         <div class="container">
-            <p>&copy; 2025 Pushpavie Krishnathasan. All rights reserved.</p>
+            <p>&copy; 2026 Pushpavie Krishnathasan. All rights reserved.</p>
         </div>
     </footer>
 
@@ -2045,6 +2340,8 @@
                 '/* CSS is da best */',
                 '<div>HTML is fun</div>',
                 'git commit -m "hired!"',
+                'risk.status = "mitigated";',
+                'backlog.sort(by="value")',
                 '$ npm install success',
                 'import random; random.choice(["noice"])',
                 '// TODO: Impress visitors',
@@ -2276,19 +2573,6 @@
                 }
             });
         });
-        
-        // Function to track CV downloads with confirmation message
-        function trackCVDownload() {
-            // Show confirmation message
-            const message = document.getElementById('cv-confirmation-message');
-            message.textContent = "CV opening in a new tab...";
-            message.style.display = "block";
-            
-            // Hide message after 5 seconds
-            setTimeout(() => {
-                message.style.display = "none";
-            }, 5000);
-        }
         
         // Ensures on slower devices the theme-button is visible on mobile
         function checkMobileView() {
